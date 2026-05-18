@@ -149,12 +149,12 @@
   ;; REFILE ===================================================
   (setq org-refile-use-outline-path 'file)
   (setq org-outline-path-complete-in-steps nil)
-  (setq org-refile-targets
-	'(("projects.org" :regexp . "\\(?:Tasks\\)")))
+  (setq org-refile-targets '((org-agenda-files :maxlevel . 3)))
+  (setq org-refile-allow-creating-parent-nodes 'confirm)
 
   ;; TODO
   (setq org-todo-keywords
-      '((sequence "TODO(t)" "NEXT(n)" "HOLD(h)" "|" "DONE(d)")))
+	'((sequence "TODO(t)" "NEXT(n)" "HOLD(h)" "|" "DONE(d)")))
   
   (defun log-todo-next-creation-date (&rest ignore)
     "Log NEXT creation time in the property drawer under the key 'ACTIVATED'"
