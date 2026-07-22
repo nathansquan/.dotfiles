@@ -1,14 +1,11 @@
--- Set <space> as the leader key
-vim.g.mapleader = " "
-vim.g.maplocalleader = " "
-
--- Enable nerd font
-vim.g.have_nerd_font = true
-
 -- [[ Setting options ]]
 require("options")
 
 -- [[ Basic keymaps ]]
 require("keymaps")
 
-require("config.lazy")
+-- [[ Set up vim.pack ]]
+require("pack")
+
+-- [[ Configure and install plugins ]]
+require("plugins")

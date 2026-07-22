@@ -1,0 +1,15 @@
+-- Load plugin modules in order
+
+require("config.plugins.blink-cmp")
+require("config.plugins.conform")
+require("config.plugins.debug")
+require("config.plugins.nordic")
+require("config.plugins.gitsigns")
+require("config.plugins.indent-blankline")
+require("config.plugins.lint")
+require("config.plugins.lsp")
+require("config.plugins.mini")
+require("config.plugins.oil")
+require("config.plugins.telescope")
+require("config.plugins.treesitter")
+require("config.plugins.which-key")
