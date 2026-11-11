@@ -15,6 +15,7 @@ local parsers = {
   "bash",
   "c",
   "diff",
+  "gleam",
   "html",
   "javascript",
   "json",
