@@ -123,6 +123,8 @@ local servers = {
 
   stylua = {}, -- Used to format Lua code
 
+  superhtml = {}, -- Used for zine-ssg
+
   -- Special Lua Config, as recommended by neovim help docs
   lua_ls = {
     on_init = function(client)
@@ -194,4 +196,9 @@ end
 
 -- gleam lsp for now since it is not available on Mason
 vim.lsp.enable("gleam")
+
+-- For zine-ssg, until available on Mason
+vim.lsp.enable("ziggy")
+vim.lsp.enable("ziggy_schema")
+
 -- vim: ts=2 sts=2 sw=2 et

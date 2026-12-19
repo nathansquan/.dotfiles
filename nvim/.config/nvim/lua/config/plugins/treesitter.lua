@@ -26,8 +26,11 @@ local parsers = {
   "python",
   "query",
   "r",
+  "superhtml",
   "vim",
   "vimdoc",
+  "ziggy",
+  "ziggy_schema",
 }
 
 require("nvim-treesitter").install(parsers)
@@ -58,6 +61,7 @@ local function treesitter_try_attach(buf, language)
 end
 
 local available_parsers = require("nvim-treesitter").get_available()
+
 vim.api.nvim_create_autocmd("FileType", {
   callback = function(args)
     local buf, filetype = args.buf, args.match
@@ -83,5 +87,26 @@ vim.api.nvim_create_autocmd("FileType", {
     end
   end,
 })
+
+vim.api.nvim_create_autocmd("User", {
+  -- Enable supermd parsers manually until available in nvim-treesitter
+  pattern = "TSUpdate",
+  callback = function()
+    require("nvim-treesitter.parsers").supermd = {
+      install_info = {
+        url = "https://github.com/kristoff-it/supermd",
+        location = "tree-sitter/supermd",
+      },
+    }
+    require("nvim-treesitter.parsers").supermd_inline = {
+      install_info = {
+        url = "https://github.com/kristoff-it/supermd",
+        location = "tree-sitter/supermd-inline",
+      },
+    }
+  end,
+})
+
+require("nvim-treesitter").install({ "supermd", "supermd_inline" })
 
 -- vim: ts=2 sts=2 sw=2 et
